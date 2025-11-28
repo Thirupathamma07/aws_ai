@@ -1,0 +1,848 @@
+1. Fundamentals of AI & ML
+
+Artificial Intelligence (AI)
+
+Artificial Intelligence (AI) is the broad field of creating machines that can mimic human intelligence.
+
+AI systems can:
+
+● Think logically
+
+● Learn from experience
+
+● Solve problems
+
+● Understand language
+
+● Recognize images
+
+● Make decisions
+
+Example:
+
+● Chatbots
+
+● Self-driving car features
+
+● Face recognition systems
+
+AI is the umbrella concept that includes ML, Deep Learning, NLP, etc.
+
+
+
+Machine Learning (ML)
+
+Machine Learning is a subset of AI that enables systems to learn from data instead of being explicitly programmed.
+
+Instead of writing fixed rules, you give:
+
+● Data
+
+● Algorithms
+
+The system finds patterns automatically.
+
+Types of ML:
+
+Type Description
+
+Supervised Learning Supervised Learning is a type of machine learning where the model is trained using labeled data. That means: ● Input data is provided ● Correct output (label) is already known ● The model learns the mapping between input → output
+
+Unsupervised Learning Unsupervised Learning is a type of machine learning where the model works with unlabeled data. The model does not know the correct answers. Instead, it tries to: ● Discover hidden patterns ● Group similar data
+
+Reinforcement Learning Reinforcement Learning (RL) is a type of Machine Learning where an agent learns by interacting with an environment and improves its behavior over time by receiving rewards or penalties. Instead of learning from labeled data, the model learns through: ● Trial and error ● Experience ● Feedback from the environment
+
+Example:
+
+● Email spam detection
+
+● Product recommendations
+
+● Credit scoring
+
+
+Deep Learning (DL)
+
+Deep Learning is a subset of Machine Learning that uses artificial neural networks with many layers to learn complex patterns.
+
+Key ideas:
+
+● Inspired by the human brain
+
+● Uses layers of neurons
+
+● Handles large volumes of unstructured data
+
+Used in:
+
+● Image recognition
+
+● Speech recognition
+
+● Self-driving cars
+
+
+Neural Networks (NN)
+
+A Neural Network is a system of connected nodes (neurons) that:
+
+● Receive inputs
+
+● Apply mathematical weights
+
+● Pass results through activation functions
+
+Basic components:
+
+Component Function
+
+Input Layer Receives data
+
+Hidden Layers Process data
+
+Output Layer Produces result
+
+
+Natural Language Processing (NLP)
+
+NLP is a branch of AI that enables machines to understand, interpret, and generate human language.
+
+Examples:
+
+● Chatbots
+
+● Language translation
+
+● Sentiment analysis
+
+● Speech-to-text
+
+
+Computer Vision
+
+A field of AI that allows machines to understand images and videos.
+
+Key tasks:
+
+● Image classification
+
+● Object detection
+
+● Face recognition
+
+● Image segmentation
+
+
+Generative AI
+
+Generative AI is a type of AI that can create new content.
+
+It can generate:
+
+● Text
+
+● Images
+
+● Audio
+
+● Videos
+
+● Code
+
+Example:
+
+● ChatGPT
+
+● DALL·E
+
+● Stable Diffusion
+
+
+Large Language Models (LLMs)
+
+Large Language Models are AI models trained on massive text datasets that understand and generate text.
+
+Key features:
+
+● Context understanding
+
+● Language fluency
+
+● Question answering
+
+● Summarization
+
+
+
+
+
+
+2. IAM(Identity and Access Management )
+
+AWS Identity and Access Management (IAM) is a web service that helps you securely control access to AWS services and resources.
+
+It allows you to:
+
+● Create and manage users, groups, and roles
+
+● Control access using policies
+
+● Implement authentication (who you are) and authorization (what you can do)
+
+IAM is a global service – it is not tied to a specific AWS region.
+
+
+
+IAM User
+
+An IAM User in AWS (Identity and Access Management) is an identity you create to allow a real human or an application to access AWS resources.
+
+It has:
+
+● A name (e.g., john.doe)
+
+● Credentials:
+
+○ Console password → for logging in to AWS Management Console
+
+○ Access key (Access Key ID + Secret Key) → for CLI/SDK/API
+
+● Permissions → controlled using IAM policies
+
+
+
+
+IAM Group
+
+An IAM Group in AWS is a collection of IAM Users. Instead of assigning permissions to each user individually, you assign permissions to the group, and all users in that group automatically receive those permissions.
+
+Think of it like a department folder where permissions apply to everyone inside.
+
+
+How IAM Groups Work:
+
+1. You create a group
+
+2. Attach policies to the group
+
+3. Add IAM users to the group
+
+
+Example Scenario
+
+● Developers Group
+
+Give AmazonEC2ReadOnlyAccess + AWSCloudFormationReadOnlyAccess → All developers get read-only access to EC2 and CloudFormation.
+
+● Admin Group
+
+Give AdministratorAccess → All admins can manage the full AWS account.
+
+
+IAM Role
+
+An IAM Role is an AWS identity that does not belong to a human. Instead, it is used by:
+
+● AWS services (EC2, Lambda, Glue…)
+
+● Applications
+
+● External users/accounts
+
+● Federated identities (SSO, Azure AD, Google, Okta)
+
+● Temporary access scenarios
+
+IAM Roles do not have usernames or passwords. They provide temporary security credentials.
+
+How IAM Roles Work:
+
+An IAM Role has:
+
+1. A Trust Policy → who is allowed to assume the role
+
+2. Permissions Policy → what the role can do
+
+3. Temporary credentials → auto-rotated by AWS STS
+
+
+IAM Policy
+
+An IAM Policy is a JSON document in AWS that defines permissions — what actions are allowed or denied on which resources.
+
+Think of it as a rules document that tells AWS:
+
+“What can this user/role/group do?”
+
+Policies are attached to:
+
+● IAM Users
+
+● IAM Groups
+
+● IAM Roles
+
+● AWS Services (service-linked roles)
+
+Types of IAM Policies
+
+1. AWS Managed Policies
+
+Created and maintained by AWS. Examples:
+
+● AmazonS3FullAccess
+
+● AmazonEC2ReadOnlyAccess
+
+● AdministratorAccess
+
+Good for beginners and common use cases.
+
+
+2. Customer Managed Policies
+
+Created by you for custom access control.
+
+Example:
+
+{
+
+"Version": "2012-10-17",
+
+"Statement": [
+
+{
+
+"Effect": "Allow",
+
+"Action": ["s3:GetObject"],
+
+"Resource": ["arn:aws:s3:::mybucket/*"]
+
+}
+
+]
+
+}
+
+
+More flexible and recommended for production.
+
+
+3. Inline Policies
+
+Attached directly to a specific IAM user, role, or group.
+
+Use cases:
+
+● One-off permissions
+
+● Temporary access
+
+Not recommended for long-term use.
+
+
+
+
+
+
+3. AWS Simple Storage Service (AWS S3)
+
+Amazon S3
+
+
+Amazon S3 (Simple Storage Service) is AWS’s scalable, secure, and highly durable object storage solution that allows you to store and access virtually any amount of data from anywhere. Information is saved as objects within buckets and replicated across multiple devices and Availability Zones, giving it 99.999999999% (11 nines) durability. S3 supports a wide range of use cases including backups, file storage, data lakes, media hosting, logs, and analytics. It also offers features like versioning, lifecycle policies, encryption, fine-grained access control, and seamless integration with other AWS services, making it a core component of many cloud environments.
+
+
+
+Buckets
+
+A bucket is a container for storing objects.
+
+● Bucket names must be globally unique
+
+● Buckets are created in a specific AWS Region
+
+● Example: my-company-data-bucket
+
+
+
+
+Objects
+
+An object is a file stored in a bucket.
+
+Each object includes:
+
+● Key (file name)
+
+● Value (the data itself)
+
+● Metadata
+
+● Version ID (if versioning is enabled)
+
+● S3 does not have real folders, but uses key prefixes to simulate folders.
+Example:
+
+logs/2025/january/app.log
+
+
+
+
+S3 Storage Classes
+
+
+Storage Class Use Case
+
+S3 Standard Frequently accessed data
+
+S3 Intelligent-Tiering Data with unknown/changing access patterns
+
+S3 Standard-IA Infrequently accessed data
+
+S3 One Zone-IA Infrequent access, single AZ
+
+S3 Glacier Instant Retrieval Archive with fast access
+
+S3 Glacier Flexible Retrieval Archive with minutes to hours retrieval
+
+S3 Glacier Deep Archive Lowest cost, longest retrieval time
+
+
+
+
+S3 Versioning
+
+S3 Versioning allows you to:
+
+● Keep multiple versions of the same object in a bucket
+
+● Recover from accidental deletion or overwrite
+
+● Track changes over time
+
+
+
+
+S3 Security
+
+● IAM Policies
+
+Access to S3 is controlled using IAM policies.
+
+Example policy:
+
+{
+
+"Effect": "Allow",
+
+"Action": "s3:GetObject",
+
+"Resource": "arn:aws:s3:::my-bucket/*"
+
+}
+
+
+● Bucket Policies
+
+Bucket policies are resource-based policies attached directly to the bucket.
+
+Used for:
+
+● Granting public access
+
+● Cross-account access
+
+
+● ACLs (Access Control Lists)
+
+Older permission mechanism (mostly legacy):
+
+● Control access at object level
+
+● AWS recommends using IAM + Bucket Policies instead
+
+
+● Block Public Access
+
+S3 blocks public access by default.
+
+
+4. Sagemaker
+
+Amazon SageMaker is a fully managed Machine Learning (ML) service that helps developers and data scientists build, train, and deploy machine learning models at scale.
+
+It removes the need to manage:
+
+● Servers
+
+● Infrastructure
+
+● Scaling
+
+● Patching
+
+SageMaker provides an end-to-end ML lifecycle platform.
+
+SageMaker is built on a managed container-based architecture.
+
+It uses:
+
+● Docker containers for algorithms
+
+● EC2 instances under the hood for compute
+
+● S3 for data storage
+
+● IAM roles for security
+
+SageMaker Components
+
+
+1. SageMaker Studio (IDE)
+
+● Web-based ML development environment
+
+● Central place to perform all ML tasks
+
+● Integrates notebooks, pipelines, deployments
+
+
+2. SageMaker Notebooks
+
+● Managed Jupyter notebooks
+
+● Compute attaches/detaches as needed
+
+● Auto-shutdown to reduce cost
+
+
+3. SageMaker Training Jobs
+
+● Executes training on dedicated compute
+
+● Supports CPU/GPU/distributed clusters
+
+● You only pay for the job duration
+
+
+4. SageMaker Inference (Deployment)
+
+Deploy trained models for predictions using:
+
+● Real-time endpoints
+
+● Serverless inference
+
+● Batch transform
+
+● Multi-model endpoints
+
+
+5. SageMaker Built-in Algorithms
+
+AWS provides optimized algorithms ready to use without coding the model logic.
+
+
+
+6. SageMaker Autopilot
+
+Automatic ML pipeline:
+
+● Preprocessing
+
+● Model selection
+
+● Hyperparameter tuning
+
+● Ranking best model
+
+● Deployment option
+
+
+7. SageMaker JumpStart
+
+Repository of:
+
+● Pretrained models (including LLMs)
+
+● Industry solution templates
+
+● Example notebooks
+
+Real-World Use Cases
+
+● Fraud detection
+
+● Recommendation systems
+
+● NLP applications
+
+● Image recognition
+
+● Predictive maintenance
+
+
+
+
+
+
+5. Transcribe
+
+Amazon Transcribe is a fully managed Automatic Speech Recognition (ASR) service that converts spoken audio into text.
+
+It enables applications to understand and process human speech without requiring:
+
+● Manual transcription
+
+● Specialized speech recognition hardware
+
+● Complex model development
+
+Amazon Transcribe follows a pipeline architecture:
+
+Audio Input → Noise Filtering → Acoustic Modeling → Language Modeling → Text Output
+
+
+
+Step-by-step internal flow:
+
+1. Audio ingestion from file or stream
+
+2. Preprocessing
+
+○ Noise reduction
+
+○ Silence trimming
+
+3. Feature extraction (MFCCs – Mel-frequency cepstral coefficients)
+
+4. Acoustic model maps sounds to phonemes
+
+5. Language model predicts correct words based on probabilities
+
+6. Post-processing
+
+○ Punctuation insertion
+
+○ Capitalization
+
+○ Timestamp alignment
+
+
+Common use cases:
+
+
+Industry Use Case
+
+Call centers Conversation analytics
+
+Media Subtitles and captions
+
+Legal Deposition transcription
+
+Healthcare Clinical documentation
+
+Education Lecture transcription
+
+
+
+6. Translate
+
+Amazon Translate
+
+AWS Translate (Amazon Translate) is a fully managed Neural Machine Translation (NMT) service that automatically converts text from one language to another.
+
+It allows applications to overcome language barriers without:
+
+● Manual translation
+
+● Linguistic expertise
+
+● Maintaining translation models or infrastructure
+
+Amazon Translate uses deep learning–based Neural Machine Translation models, trained on large multilingual datasets.
+
+These models learn how languages:
+
+● Represent meaning
+
+● Structure sentences
+
+● Use grammar and vocabulary
+
+● Convey context
+
+The translation process is based on three major components:
+
+● Source Language Encoding
+
+● Neural Language Mapping (Deep Learning Core)
+
+● Target Language Generation
+
+
+
+Internal processing steps:
+
+1. Text normalization – removes noise, standardizes punctuation
+
+2. Tokenization – breaks text into sub-words or tokens
+
+3. Encoding – converts words into high-dimensional vectors
+
+4. Attention mechanism – focuses on relevant parts of source sentence
+
+5. Decoding – generates translated sequence
+
+6. Post-processing – restores punctuation and formatting
+
+
+Common use cases:
+
+
+Industry Use Case
+
+E-commerce Multilingual product descriptions
+
+Customer support Translate chats and emails
+
+Media Subtitle creation
+
+Education Multilingual learning content
+
+Government Document translation
+
+
+
+
+
+7. Bedrock
+
+Amazon Bedrock
+
+Amazon Bedrock is a fully managed Generative AI service that gives you access to foundation models (FMs) through a simple API.
+
+With Bedrock, you can:
+
+● Build GenAI applications without handling infrastructure
+
+● Use models from multiple providers within a single unified platform
+
+Because it’s serverless, you don’t need to:
+
+● Provision or manage infrastructure
+
+● Host or maintain models yourself
+
+
+
+Foundation Models (FMs)
+
+Foundation Models are large, pre-trained AI models that can be adapted for multiple tasks.
+
+They are trained on:
+
+● Large-scale internet text
+
+● Code repositories
+
+● Multimodal datasets (text + sometimes images)
+
+In Bedrock, you don’t train the base model. You consume it as a service.
+
+
+Supported Models in Bedrock
+
+Bedrock supports models from multiple providers:
+
+Provider Model Examples
+
+Amazon Titan Text, Titan Embeddings
+
+Anthropic Claude models
+
+Meta Llama models
+
+Stability AI Stable Diffusion
+
+Cohere Command models
+
+Conceptually:
+
+● You choose the best model based on task type (chat, summarization, embeddings).
+
+
+How Amazon Bedrock Works (Architecture Theory)
+
+High-level workflow:
+
+Application → Bedrock API → Foundation Model → Response
+
+
+Under the hood:
+
+● AWS manages compute, scaling, and security
+
+● Models run on AWS-managed infrastructure
+
+● You interact only via API or SDK
+
+It follows a fully managed inference architecture.
+
+
+Components of Amazon Bedrock
+
+Bedrock Runtime
+
+Used for:
+
+● Real-time inference
+
+● Single prompt → single response
+
+edrock Agents
+
+Agents allow you to:
+
+● Orchestrate multi-step workflows
+
+● Call external tools
+
+● Retrieve data from knowledge bases
+
+They behave like AI-powered applications, not just models.
+
+
+Knowledge Bases for Bedrock
+
+Allows models to:
+
+● Retrieve enterprise data from:
+
+○ Amazon S3
+
+○ OpenSearch
+
+○ Aurora / RDS
+
+Uses RAG (Retrieval Augmented Generation) architecture.
+
+Flow:
+
+User Query → Vector Search → Retrieved Docs → FM → Final Answer
+
+
+
+Bedrock Guardrails
+
+Guardrails are safety controls that:
+
+● Filter harmful content
+
+● Mask sensitive data (PII)
+
+● Enforce responsible AI behavior
+
+They operate before and after model inference.
